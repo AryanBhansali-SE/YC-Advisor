@@ -46,10 +46,10 @@ export default function RoadmapView({
       <div className="bg-[#141416] rounded-2xl border border-white/[0.04] p-6 shadow-[0_8px_30px_rgba(0,0,0,0.3)]">
         <div className="flex items-center justify-between mb-4">
           <h3 className="text-sm font-semibold text-white tracking-wide uppercase flex items-center gap-2">
-            <BookOpen className="w-4 h-4 text-[#DFB15B]" />
+            <BookOpen className="w-4 h-4 text-[#88D9A8]" />
             Configure YC Transcript Alignment
           </h3>
-          <span className="text-xs text-[#DFB15B] bg-[#DFB15B]/10 px-2.5 py-1 rounded border border-[#DFB15B]/20 font-mono">
+          <span className="text-xs text-[#88D9A8] bg-[#3B7A57]/10 px-2.5 py-1 rounded border border-[#3B7A57]/20 font-mono">
             {targetedLaunchWeeks} Week Sprint To MVP
           </span>
         </div>
@@ -65,11 +65,11 @@ export default function RoadmapView({
               onClick={() => setSelectedTranscriptId(t.id)}
               className={`p-4 rounded-xl text-left border transition-all flex flex-col justify-between cursor-pointer ${
                 selectedTranscriptId === t.id
-                  ? "bg-[#DFB15B]/10 border-[#DFB15B]/30 text-white shadow-[0_0_20px_rgba(223,177,91,0.06)]"
+                  ? "bg-[#3B7A57]/10 border-[#3B7A57]/30 text-white shadow-[0_0_20px_rgba(59,122,87,0.06)]"
                   : "bg-black/30 border-white/5 text-gray-400 hover:border-white/10"
               }`}
             >
-              <div className="text-xs font-bold text-[#DFB15B] mb-2">{t.author}</div>
+              <div className="text-xs font-bold text-[#88D9A8] mb-2">{t.author}</div>
               <p className="text-[11px] leading-relaxed italic line-clamp-4">
                 {t.text}
               </p>
@@ -84,14 +84,14 @@ export default function RoadmapView({
               onClick={() => setSelectedTranscriptId("custom")}
               className={`text-xs font-bold font-mono transition-all px-3 py-1 rounded cursor-pointer ${
                 selectedTranscriptId === "custom"
-                  ? "bg-[#DFB15B] text-black font-semibold"
+                  ? "bg-[#3B7A57] text-white font-semibold"
                   : "bg-[#222222] text-gray-300 hover:text-white"
               }`}
             >
               Custom Ingested Advice Transcript
             </button>
             {selectedTranscriptId === "custom" && (
-              <span className="text-[10px] text-[#DFB15B]">Pasted advice transcript will be honored</span>
+              <span className="text-[10px] text-[#88D9A8]">Pasted advice transcript will be honored</span>
             )}
           </div>
           {selectedTranscriptId === "custom" && (
@@ -100,7 +100,7 @@ export default function RoadmapView({
               value={customTranscript}
               onChange={(e) => setCustomTranscript(e.target.value)}
               placeholder="Paste transcripts from Gary Tan, Michael Seibel, Paul Graham YouTube videos or essays..."
-              className="w-full bg-[#111] border border-white/10 rounded-lg p-2.5 text-xs text-gray-200 mt-2 focus:outline-none focus:ring-1 focus:ring-[#DFB15B]"
+              className="w-full bg-[#111] border border-white/10 rounded-lg p-2.5 text-xs text-gray-200 mt-2 focus:outline-none focus:ring-1 focus:ring-[#3B7A57]"
             />
           )}
         </div>
@@ -116,7 +116,7 @@ export default function RoadmapView({
                   onClick={() => setTargetedLaunchWeeks(weeks)}
                   className={`px-3 py-1 text-xs rounded transition-all font-mono cursor-pointer ${
                     targetedLaunchWeeks === weeks
-                      ? "bg-[#DFB15B] text-black font-semibold"
+                      ? "bg-[#3B7A57] text-white font-semibold"
                       : "text-gray-400 hover:text-white"
                   }`}
                 >
@@ -129,7 +129,7 @@ export default function RoadmapView({
           <button
             onClick={generateRoadmap}
             disabled={isLoading}
-            className="px-6 py-2.5 bg-[#DFB15B] hover:bg-[#EED596] disabled:bg-[#DFB15B]/20 text-black font-bold text-xs rounded-xl shadow-lg transition-all flex items-center gap-2 cursor-pointer"
+            className="px-6 py-2.5 bg-[#3B7A57] hover:bg-[#4FA976] disabled:bg-[#3B7A57]/20 text-white font-semibold text-xs rounded-xl shadow-lg transition-all flex items-center gap-2 cursor-pointer"
           >
             {isLoading ? (
               <>
@@ -148,9 +148,9 @@ export default function RoadmapView({
 
       {/* Loading state placeholders */}
       {isLoading && (
-        <div className="bg-[#141416] border border-[#DFB15B]/10 rounded-2xl p-12 text-center space-y-4">
-          <div className="w-12 h-12 bg-[#DFB15B]/10 rounded-full flex items-center justify-center mx-auto animate-bounce border border-[#DFB15B]/30">
-            <Sparkles className="w-6 h-6 text-[#DFB15B] animate-spin" />
+        <div className="bg-[#141416] border border-[#3B7A57]/10 rounded-2xl p-12 text-center space-y-4">
+          <div className="w-12 h-12 bg-[#3B7A57]/10 rounded-full flex items-center justify-center mx-auto animate-bounce border border-[#3B7A57]/30">
+            <Sparkles className="w-6 h-6 text-[#88D9A8] animate-spin" />
           </div>
           <div>
             <h4 className="text-white font-semibold">Running bottom-up compiler...</h4>
@@ -171,7 +171,7 @@ export default function RoadmapView({
         <div className="space-y-8 animate-fade-in">
           <div className="bg-[#141416] rounded-2xl border border-white/[0.04] p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-[0_8px_30px_rgba(0,0,0,0.3)]">
             <div className="space-y-1">
-              <span className="text-[10px] text-[#DFB15B] font-mono tracking-widest uppercase block">
+              <span className="text-[10px] text-[#88D9A8] font-mono tracking-widest uppercase block">
                 TAILORED LEAN EXECUTION ROADMAP
               </span>
               <h3 className="text-xl font-bold text-white">
@@ -181,8 +181,8 @@ export default function RoadmapView({
                 &ldquo;{roadmap.philosophyCore}&rdquo;
               </p>
             </div>
-            <div className="bg-[#DFB15B]/5 border border-[#DFB15B]/20 px-4 py-3 rounded-xl flex flex-col items-center shrink-0">
-              <span className="text-[10px] text-[#DFB15B] font-mono">ESTIMATED LAUNCH</span>
+            <div className="bg-[#3B7A57]/5 border border-[#3B7A57]/20 px-4 py-3 rounded-xl flex flex-col items-center shrink-0">
+              <span className="text-[10px] text-[#88D9A8] font-mono">ESTIMATED LAUNCH</span>
               <span className="text-lg font-black text-white">{targetedLaunchWeeks} Weeks</span>
             </div>
           </div>
@@ -201,7 +201,7 @@ export default function RoadmapView({
                 >
                   <div className="flex items-start justify-between">
                     <div>
-                      <span className="text-[10px] bg-[#DFB15B]/10 border border-[#DFB15B]/20 text-[#DFB15B] px-2 py-0.5 rounded font-mono">
+                      <span className="text-[10px] bg-[#3B7A57]/10 border border-[#3B7A57]/20 text-[#88D9A8] px-2 py-0.5 rounded font-mono">
                         {sprint.period || `Week ${idx + 1}`}
                       </span>
                       <h5 className="text-sm font-bold text-white mt-2">
@@ -217,12 +217,12 @@ export default function RoadmapView({
                     {/* Technical Tasks */}
                     <div className="bg-black/40 rounded-xl p-4 border border-white/5">
                       <p className="text-xs font-mono font-bold text-gray-400 border-b border-white/5 pb-1.5 mb-2 flex items-center gap-1.5">
-                        <Cpu className="w-3.5 h-3.5 text-[#DFB15B]" /> Technical Tasks
+                        <Cpu className="w-3.5 h-3.5 text-[#88D9A8]" /> Technical Tasks
                       </p>
                       <ul className="space-y-1.5">
                         {sprint.technicalTasks?.map((task, tIdx) => (
                           <li key={tIdx} className="text-xs text-gray-300 flex items-start gap-1.5">
-                            <span className="text-[#DFB15B] text-xs shrink-0 select-none">•</span>
+                            <span className="text-[#88D9A8] text-xs shrink-0 select-none">•</span>
                             <span>{task}</span>
                           </li>
                         ))}
@@ -247,7 +247,7 @@ export default function RoadmapView({
 
                   {/* Tech Debt Explicit Support */}
                   <div className="p-3 bg-white/[0.02] rounded-xl border border-white/5 flex items-start gap-2">
-                    <span className="text-xs bg-[#DFB15B]/10 font-bold font-mono text-[#DFB15B] px-1.5 py-0.5 rounded shrink-0">
+                    <span className="text-xs bg-[#3B7A57]/10 font-bold font-mono text-[#88D9A8] px-1.5 py-0.5 rounded shrink-0">
                       APPROVED SPEED DEBT
                     </span>
                     <p className="text-[11px] text-gray-400 italic">
@@ -266,7 +266,7 @@ export default function RoadmapView({
 
               <div className="bg-[#121214]/90 backdrop-blur-md rounded-2xl border border-white/[0.04] p-6 space-y-5 sticky top-4 shadow-[0_12px_40px_rgba(0,0,0,0.4)]">
                 <div>
-                  <p className="text-[11px] font-semibold text-[#DFB15B] uppercase tracking-widest mb-2 flex items-center gap-2">
+                  <p className="text-[11px] font-semibold text-[#88D9A8] uppercase tracking-widest mb-2 flex items-center gap-2">
                     <Database className="w-3.5 h-3.5" /> Database Route
                   </p>
                   <p className="text-xs text-gray-300 bg-white/[0.01] p-3.5 rounded-xl border border-white/[0.03] leading-relaxed font-sans">
