@@ -58,9 +58,9 @@ export default function PitchView({
   return (
     <div className="space-y-8 max-w-5xl mx-auto">
       {/* Configuration Form */}
-      <div className="bg-[#141414] rounded-2xl border border-white/5 p-6 shadow-xl space-y-6">
+      <div className="bg-[#141416] rounded-2xl border border-white/[0.04] p-6 shadow-[0_8px_30px_rgba(0,0,0,0.3)] space-y-6">
         <div className="flex items-center gap-2 pb-2 border-b border-white/5">
-          <Layers className="w-5 h-5 text-orange-500" />
+          <Layers className="w-5 h-5 text-[#DFB15B]" />
           <h3 className="text-sm font-semibold text-white uppercase tracking-wider">
             Pitch Deck, One-Liner, and Business Model iteration
           </h3>
@@ -73,7 +73,7 @@ export default function PitchView({
             </label>
             <input
               type="text"
-              className="w-full bg-[#1F1F1F] border border-white/10 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:ring-1 focus:ring-orange-500"
+              className="w-full bg-[#1F1F1F] border border-white/10 focus:border-[#DFB15B]/30 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:ring-1 focus:ring-[#DFB15B]/10"
               value={pitchText}
               onChange={(e) => setPitchText(e.target.value)}
               placeholder="e.g. Stripe for telemetry agents."
@@ -88,7 +88,7 @@ export default function PitchView({
               rows={3}
               value={slidesSummary}
               onChange={(e) => setSlidesSummary(e.target.value)}
-              className="w-full bg-[#1F1F1F] border border-white/10 rounded-lg p-3 text-xs text-white focus:outline-none focus:ring-1 focus:ring-orange-500"
+              className="w-full bg-[#1F1F1F] border border-white/10 focus:border-[#DFB15B]/30 rounded-lg p-3 text-xs text-white focus:outline-none focus:ring-1 focus:ring-[#DFB15B]/10"
               placeholder="e.g. Slide 1: Welcome... Slide 2: Problem..."
             />
           </div>
@@ -106,7 +106,7 @@ export default function PitchView({
                 </label>
                 <input
                   type="text"
-                  className="w-full bg-[#1F1F1F] border border-white/10 rounded-lg p-2.5 text-xs text-white focus:outline-none "
+                  className="w-full bg-[#1F1F1F] border border-white/10 focus:border-[#DFB15B]/20 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:ring-1 focus:ring-[#DFB15B]/10"
                   value={businessModel.valueProp}
                   onChange={(e) => updateModelField("valueProp", e.target.value)}
                   placeholder="What makes your software essential?"
@@ -119,7 +119,7 @@ export default function PitchView({
                 </label>
                 <input
                   type="text"
-                  className="w-full bg-[#1F1F1F] border border-white/10 rounded-lg p-2.5 text-xs text-white focus:outline-none "
+                  className="w-full bg-[#1F1F1F] border border-white/10 focus:border-[#DFB15B]/20 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:ring-1 focus:ring-[#DFB15B]/10"
                   value={businessModel.customerSegments}
                   onChange={(e) => updateModelField("customerSegments", e.target.value)}
                   placeholder="CTOs at Seed SaaS, DevOps engineers"
@@ -132,7 +132,7 @@ export default function PitchView({
                 </label>
                 <input
                   type="text"
-                  className="w-full bg-[#1F1F1F] border border-white/10 rounded-lg p-2.5 text-xs text-white focus:outline-none "
+                  className="w-full bg-[#1F1F1F] border border-white/10 focus:border-[#DFB15B]/20 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:ring-1 focus:ring-[#DFB15B]/10"
                   value={businessModel.revenueStreams}
                   onChange={(e) => updateModelField("revenueStreams", e.target.value)}
                   placeholder="e.g. Flat $29/seat tier with usage triggers"
@@ -145,7 +145,7 @@ export default function PitchView({
                 </label>
                 <input
                   type="text"
-                  className="w-full bg-[#1F1F1F] border border-white/10 rounded-lg p-2.5 text-xs text-white focus:outline-none "
+                  className="w-full bg-[#1F1F1F] border border-white/10 focus:border-[#DFB15B]/20 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:ring-1 focus:ring-[#DFB15B]/10"
                   value={businessModel.costStructure}
                   onChange={(e) => updateModelField("costStructure", e.target.value)}
                   placeholder="Vercel serverless, Render hosting limits"
@@ -159,7 +159,7 @@ export default function PitchView({
           <button
             onClick={analyzeDeck}
             disabled={isLoading}
-            className="px-6 py-2.5 bg-orange-500 hover:bg-orange-600 disabled:bg-orange-500/20 text-black font-bold text-xs rounded-xl shadow-lg transition-all flex items-center gap-2 cursor-pointer"
+            className="px-6 py-2.5 bg-[#DFB15B] hover:bg-[#EED596] disabled:bg-[#DFB15B]/20 text-black font-bold text-xs rounded-xl shadow-lg transition-all flex items-center gap-2 cursor-pointer"
           >
             {isLoading ? (
               <>
@@ -178,9 +178,9 @@ export default function PitchView({
 
       {/* Loading state */}
       {isLoading && (
-        <div className="bg-[#111] border border-orange-500/10 rounded-2xl p-12 text-center space-y-4">
-          <div className="w-12 h-12 bg-orange-500/10 rounded-full flex items-center justify-center mx-auto border border-orange-500/20 animate-pulse">
-            <RefreshCw className="w-5 h-5 text-orange-500 animate-spin" />
+        <div className="bg-[#141416] border border-[#DFB15B]/10 rounded-2xl p-12 text-center space-y-4">
+          <div className="w-12 h-12 bg-[#DFB15B]/10 rounded-full flex items-center justify-center mx-auto border border-[#DFB15B]/20 animate-bounce">
+            <RefreshCw className="w-5 h-5 text-[#DFB15B] animate-spin" />
           </div>
           <div>
             <h4 className="text-white font-medium text-sm">Evaluating Pitch and Economics</h4>
@@ -203,9 +203,9 @@ export default function PitchView({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             
             {/* Strengths & YC Pitch check */}
-            <div className="bg-[#161616] rounded-2xl border border-white/5 p-6 space-y-4">
+            <div className="bg-[#141416] rounded-2xl border border-white/[0.04] p-6 space-y-4 shadow-[0_4px_20px_rgba(0,0,0,0.15)]">
               <h4 className="text-xs font-mono text-gray-400 uppercase tracking-widest border-b border-white/5 pb-2.5 flex items-center gap-2">
-                <Lightbulb className="w-4 h-4 text-orange-500" /> Identified Pitch Strengths
+                <Lightbulb className="w-4 h-4 text-[#DFB15B]" /> Identified Pitch Strengths
               </h4>
               <ul className="space-y-3">
                 {deckResult.deckStrength?.map((str, sIdx) => (
@@ -218,9 +218,9 @@ export default function PitchView({
             </div>
 
             {/* Gaps Found / Brutal validation */}
-            <div className="bg-[#161616] rounded-2xl border border-white/5 p-6 space-y-4">
+            <div className="bg-[#141416] rounded-2xl border border-white/[0.04] p-6 space-y-4 shadow-[0_4px_20px_rgba(0,0,0,0.15)]">
               <h4 className="text-xs font-mono text-gray-400 uppercase tracking-widest border-b border-white/5 pb-2.5 flex items-center gap-2">
-                <AlertTriangle className="w-4 h-4 text-orange-500" /> Structure Gaps & Severe Warnings
+                <AlertTriangle className="w-4 h-4 text-[#DFB15B]" /> Structure Gaps & Severe Warnings
               </h4>
               <div className="space-y-3">
                 {deckResult.gapsFound?.map((gap, gIdx) => (
@@ -238,7 +238,7 @@ export default function PitchView({
                       </span>
                     </div>
                     <p className="text-[11px] text-gray-400 font-mono bg-white/[0.01] p-2 rounded leading-relaxed border border-white/[0.03]">
-                      <strong className="text-orange-400 block text-[9px] uppercase tracking-wider mb-0.5">REMEDY ACTION:</strong>
+                      <strong className="text-[#DFB15B] block text-[9px] uppercase tracking-wider mb-0.5">REMEDY ACTION:</strong>
                       {gap.recommendation}
                     </p>
                   </div>
@@ -251,7 +251,7 @@ export default function PitchView({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             
             {/* LTV & Monetization Economics */}
-            <div className="bg-[#161616] rounded-2xl border border-white/5 p-6 space-y-4">
+            <div className="bg-[#141416] rounded-2xl border border-white/[0.04] p-6 space-y-4 shadow-[0_4px_20px_rgba(0,0,0,0.15)]">
               <h4 className="text-xs font-mono text-gray-400 uppercase tracking-widest border-b border-white/5 pb-2.5 flex items-center gap-2">
                 <DollarSign className="w-4 h-4 text-emerald-500" /> Unit Economics & Pricing Plan
               </h4>
@@ -267,8 +267,8 @@ export default function PitchView({
                 </div>
               </div>
 
-              <div className="p-3.5 bg-orange-500/5 rounded-xl border border-orange-500/20">
-                <span className="text-[9.5px] text-orange-400 font-mono font-bold block mb-1">MONETIZATION ADVICE:</span>
+              <div className="p-3.5 bg-[#DFB15B]/5 rounded-xl border border-[#DFB15B]/20">
+                <span className="text-[9.5px] text-[#DFB15B] font-mono font-bold block mb-1">MONETIZATION ADVICE:</span>
                 <p className="text-xs text-gray-300 leading-relaxed italic">
                   &ldquo;{deckResult.unitEconomics?.monetizationAdvice}&rdquo;
                 </p>
@@ -276,9 +276,9 @@ export default function PitchView({
             </div>
 
             {/* Tech Architecture Strategy */}
-            <div className="bg-[#161616] rounded-2xl border border-white/5 p-6 space-y-4">
+            <div className="bg-[#141416] rounded-2xl border border-white/[0.04] p-6 space-y-4 shadow-[0_4px_20px_rgba(0,0,0,0.15)]">
               <h4 className="text-xs font-mono text-gray-400 uppercase tracking-widest border-b border-white/5 pb-2.5 flex items-center gap-2">
-                <Cpu className="w-4 h-4 text-blue-400" /> Technical Scalability Path
+                <Cpu className="w-4 h-4 text-sky-400" /> Technical Scalability Path
               </h4>
               
               <div className="p-3 bg-black/40 border border-white/5 rounded-xl">
@@ -289,7 +289,7 @@ export default function PitchView({
               </div>
 
               <div className="p-3 bg-black/40 border border-white/5 rounded-xl">
-                <span className="text-[10px] text-orange-400 font-mono block mb-1">SCALING DIRECTIVES (0 TO 10K USERS)</span>
+                <span className="text-[10px] text-[#DFB15B] font-mono block mb-1">SCALING DIRECTIVES (0 TO 10K USERS)</span>
                 <p className="text-xs text-gray-300 leading-normal">
                   {deckResult.techArchitectureFeedback?.scalabilityPath}
                 </p>

@@ -36,15 +36,15 @@ export default function MentorChat({
   ];
 
   return (
-    <div className="max-w-4xl mx-auto h-[620px] bg-[#141414] rounded-2xl border border-white/5 flex flex-col overflow-hidden shadow-2xl">
+    <div className="max-w-4xl mx-auto h-[620px] bg-[#141416] rounded-2xl border border-white/[0.04] flex flex-col overflow-hidden shadow-2xl">
       {/* Top Lounge Bar */}
-      <div className="p-4 bg-[#1B1B1B] border-b border-white/5 flex items-center justify-between shrink-0">
+      <div className="p-4 bg-[#141416] border-b border-white/[0.04] flex items-center justify-between shrink-0">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-full bg-orange-600 flex items-center justify-center font-bold text-xs italic text-black">
+          <div className="w-8 h-8 rounded-full bg-[#DFB15B] flex items-center justify-center font-bold text-xs italic text-black shadow-[0_0_10px_rgba(223,177,91,0.2)]">
             YC
           </div>
           <div>
-            <span className="text-xs text-orange-400 font-mono tracking-widest uppercase block">LAUNCH ADVISOR LOUNGE</span>
+            <span className="text-xs text-[#DFB15B] font-mono tracking-widest uppercase block font-semibold">LAUNCH ADVISOR LOUNGE</span>
             <span className="text-[11px] text-gray-400">Michael Seibel & Paul Graham Synthesizers</span>
           </div>
         </div>
@@ -66,7 +66,7 @@ export default function MentorChat({
                 className={`w-7 h-7 rounded-full shrink-0 flex items-center justify-center text-[10px] font-bold ${
                   isUser
                     ? "bg-white/10 text-gray-200"
-                    : "bg-orange-600 text-black italic font-black"
+                    : "bg-[#DFB15B] text-black italic font-black"
                 }`}
               >
                 {isUser ? "Me" : "YC"}
@@ -75,8 +75,8 @@ export default function MentorChat({
               <div
                 className={`rounded-2xl p-4 text-xs leading-relaxed ${
                   isUser
-                    ? "bg-orange-500 text-black font-medium"
-                    : "bg-[#1C1C1C] text-gray-200 border border-white/5 whitespace-pre-wrap"
+                    ? "bg-[#DFB15B] text-black font-semibold shadow-[0_4px_15px_rgba(223,177,91,0.1)]"
+                    : "bg-[#1C1C1E] text-gray-200 border border-white/[0.04] whitespace-pre-wrap shadow-md"
                 }`}
               >
                 {msg.content}
@@ -94,11 +94,11 @@ export default function MentorChat({
 
         {isLoading && (
           <div className="flex gap-3 max-w-[80%] mr-auto items-center animate-pulse">
-            <div className="w-7 h-7 rounded-full shrink-0 bg-orange-600/30 flex items-center justify-center text-[11px] text-orange-400 italic font-bold">
+            <div className="w-7 h-7 rounded-full shrink-0 bg-[#DFB15B]/20 flex items-center justify-center text-[11px] text-[#DFB15B] italic font-bold">
               YC
             </div>
-            <div className="bg-[#1C1C1C] rounded-2xl p-4 text-xs text-gray-400 border border-white/5 flex items-center gap-2">
-              <RefreshCw className="w-3.5 h-3.5 animate-spin text-orange-400" />
+            <div className="bg-[#1C1C1E] rounded-2xl p-4 text-xs text-gray-400 border border-white/[0.04] flex items-center gap-2">
+              <RefreshCw className="w-3.5 h-3.5 animate-spin text-[#DFB15B]" />
               Mentor is reviewing stack implications ...
             </div>
           </div>
@@ -117,13 +117,13 @@ export default function MentorChat({
                   onClick={() => {
                     setCurrentUserMsg(sug.prompt);
                   }}
-                  className="p-3 bg-black/40 hover:bg-white/[0.02] border border-white/5 hover:border-orange-500/20 text-left rounded-xl text-xs text-gray-400 hover:text-white transition-all flex items-center justify-between group"
+                  className="p-3 bg-[#141416]/50 hover:bg-[#1C1C1E] border border-white/[0.04] hover:border-[#DFB15B]/20 text-left rounded-xl text-xs text-gray-400 hover:text-white transition-all flex items-center justify-between group cursor-pointer"
                 >
                   <span className="font-mono flex items-start gap-2 pr-4 text-xs">
-                    <span className="text-orange-500 font-bold font-mono">Q:</span>
+                    <span className="text-[#DFB15B] font-bold font-mono">Q:</span>
                     <span>{sug.label}</span>
                   </span>
-                  <ArrowRight className="w-3.5 h-3.5 text-gray-600 group-hover:text-orange-500 transition-colors shrink-0" />
+                  <ArrowRight className="w-3.5 h-3.5 text-gray-600 group-hover:text-[#DFB15B] transition-colors shrink-0" />
                 </button>
               ))}
             </div>
@@ -134,18 +134,18 @@ export default function MentorChat({
       </div>
 
       {/* Input container */}
-      <form onSubmit={sendChatMessage} className="p-4 bg-[#1B1B1B] border-t border-white/5 flex gap-2 shrink-0">
+      <form onSubmit={sendChatMessage} className="p-4 bg-[#141416] border-t border-white/[0.04] flex gap-2 shrink-0">
         <input
           type="text"
           value={currentUserMsg}
           onChange={(e) => setCurrentUserMsg(e.target.value)}
           placeholder="Ask a technical/scale tradeoff question... (or click a suggestion above)"
-          className="flex-1 bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-xs text-white focus:outline-none focus:ring-1 focus:ring-orange-500 font-mono"
+          className="flex-1 bg-black/30 border border-white/10 focus:border-[#DFB15B]/30 rounded-xl px-4 py-3 text-xs text-white focus:outline-none focus:ring-1 focus:ring-[#DFB15B]/10 font-mono"
         />
         <button
           type="submit"
           disabled={!currentUserMsg.trim() || isLoading}
-          className="px-4 bg-orange-500 hover:bg-orange-600 disabled:bg-orange-500/20 text-black font-bold rounded-xl transition-all flex items-center justify-center shrink-0 cursor-pointer"
+          className="px-4 bg-[#DFB15B] hover:bg-[#EED596] disabled:bg-[#DFB15B]/20 text-black font-black rounded-xl transition-all flex items-center justify-center shrink-0 cursor-pointer"
         >
           <Send className="w-3.5 h-3.5" />
         </button>

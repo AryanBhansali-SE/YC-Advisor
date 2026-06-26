@@ -15,6 +15,9 @@ let aiClient: GoogleGenAI | null = null;
 function getGenAI(): GoogleGenAI {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
+    if (process.env.VERCEL === "1") {
+      throw new Error("GEMINI_API_KEY is missing on Vercel. Please add GEMINI_API_KEY to your Environment Variables in the Vercel Dashboard under Project Settings.");
+    }
     throw new Error("GEMINI_API_KEY is not configured. Please use the Settings/Secrets menu of the AI Studio UI to configure your GEMINI_API_KEY secret.");
   }
   if (!aiClient) {
@@ -322,23 +325,25 @@ Roleplay as a direct YC Startup Mentor. Challenge the founder constructively. Ke
 });
 
 // Serve frontend assets
-if (process.env.NODE_ENV !== "production") {
-  // We are in dev mode, mount Vite middleware programmatically
-  import("vite").then(async (vite) => {
-    const viteServer = await vite.createServer({
-      server: { middlewareMode: true },
-      appType: "spa",
+if (process.env.VERCEL !== "1") {
+  if (process.env.NODE_ENV !== "production") {
+    // We are in dev mode, mount Vite middleware programmatically
+    import("vite").then(async (vite) => {
+      const viteServer = await vite.createServer({
+        server: { middlewareMode: true },
+        appType: "spa",
+      });
+      app.use(viteServer.middlewares);
     });
-    app.use(viteServer.middlewares);
-  });
-} else {
-  // Production static files
-  const distPath = path.join(process.cwd(), "dist");
-  app.use(express.static(distPath));
-  // SPA Fallback
-  app.get("*", (req, res) => {
-    res.sendFile(path.join(distPath, "index.html"));
-  });
+  } else {
+    // Production static files
+    const distPath = path.join(process.cwd(), "dist");
+    app.use(express.static(distPath));
+    // SPA Fallback
+    app.get("*", (req, res) => {
+      res.sendFile(path.join(distPath, "index.html"));
+    });
+  }
 }
 
 if (process.env.VERCEL !== "1" && !process.env.AWS_LAMBDA_FUNCTION_NAME) {

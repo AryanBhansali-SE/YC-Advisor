@@ -43,13 +43,13 @@ export default function RoadmapView({
   return (
     <div className="space-y-8 max-w-5xl mx-auto">
       {/* Configuration Panel */}
-      <div className="bg-[#141414] rounded-2xl border border-white/5 p-6 shadow-xl">
+      <div className="bg-[#141416] rounded-2xl border border-white/[0.04] p-6 shadow-[0_8px_30px_rgba(0,0,0,0.3)]">
         <div className="flex items-center justify-between mb-4">
           <h3 className="text-sm font-semibold text-white tracking-wide uppercase flex items-center gap-2">
-            <BookOpen className="w-4 h-4 text-orange-400" />
+            <BookOpen className="w-4 h-4 text-[#DFB15B]" />
             Configure YC Transcript Alignment
           </h3>
-          <span className="text-xs text-orange-400 bg-orange-500/10 px-2.5 py-1 rounded border border-orange-500/20 font-mono">
+          <span className="text-xs text-[#DFB15B] bg-[#DFB15B]/10 px-2.5 py-1 rounded border border-[#DFB15B]/20 font-mono">
             {targetedLaunchWeeks} Week Sprint To MVP
           </span>
         </div>
@@ -63,13 +63,13 @@ export default function RoadmapView({
             <button
               key={t.id}
               onClick={() => setSelectedTranscriptId(t.id)}
-              className={`p-4 rounded-xl text-left border transition-all flex flex-col justify-between ${
+              className={`p-4 rounded-xl text-left border transition-all flex flex-col justify-between cursor-pointer ${
                 selectedTranscriptId === t.id
-                  ? "bg-orange-500/10 border-orange-500/30 text-white shadow-[0_0_15px_rgba(249,115,22,0.1)]"
+                  ? "bg-[#DFB15B]/10 border-[#DFB15B]/30 text-white shadow-[0_0_20px_rgba(223,177,91,0.06)]"
                   : "bg-black/30 border-white/5 text-gray-400 hover:border-white/10"
               }`}
             >
-              <div className="text-xs font-bold text-orange-400 mb-2">{t.author}</div>
+              <div className="text-xs font-bold text-[#DFB15B] mb-2">{t.author}</div>
               <p className="text-[11px] leading-relaxed italic line-clamp-4">
                 {t.text}
               </p>
@@ -82,16 +82,16 @@ export default function RoadmapView({
           <div className="flex items-center justify-between mb-2">
             <button
               onClick={() => setSelectedTranscriptId("custom")}
-              className={`text-xs font-bold font-mono transition-all px-3 py-1 rounded ${
+              className={`text-xs font-bold font-mono transition-all px-3 py-1 rounded cursor-pointer ${
                 selectedTranscriptId === "custom"
-                  ? "bg-orange-500 text-black"
+                  ? "bg-[#DFB15B] text-black font-semibold"
                   : "bg-[#222222] text-gray-300 hover:text-white"
               }`}
             >
               Custom Ingested Advice Transcript
             </button>
             {selectedTranscriptId === "custom" && (
-              <span className="text-[10px] text-orange-400">Pasted advice transcript will be honored</span>
+              <span className="text-[10px] text-[#DFB15B]">Pasted advice transcript will be honored</span>
             )}
           </div>
           {selectedTranscriptId === "custom" && (
@@ -100,7 +100,7 @@ export default function RoadmapView({
               value={customTranscript}
               onChange={(e) => setCustomTranscript(e.target.value)}
               placeholder="Paste transcripts from Gary Tan, Michael Seibel, Paul Graham YouTube videos or essays..."
-              className="w-full bg-[#111] border border-white/10 rounded-lg p-2.5 text-xs text-gray-200 mt-2 focus:outline-none focus:ring-1 focus:ring-orange-500"
+              className="w-full bg-[#111] border border-white/10 rounded-lg p-2.5 text-xs text-gray-200 mt-2 focus:outline-none focus:ring-1 focus:ring-[#DFB15B]"
             />
           )}
         </div>
@@ -114,9 +114,9 @@ export default function RoadmapView({
                 <button
                   key={weeks}
                   onClick={() => setTargetedLaunchWeeks(weeks)}
-                  className={`px-3 py-1 text-xs rounded transition-all font-mono ${
+                  className={`px-3 py-1 text-xs rounded transition-all font-mono cursor-pointer ${
                     targetedLaunchWeeks === weeks
-                      ? "bg-orange-500 text-black font-bold"
+                      ? "bg-[#DFB15B] text-black font-semibold"
                       : "text-gray-400 hover:text-white"
                   }`}
                 >
@@ -129,7 +129,7 @@ export default function RoadmapView({
           <button
             onClick={generateRoadmap}
             disabled={isLoading}
-            className="px-6 py-2.5 bg-orange-500 hover:bg-orange-600 disabled:bg-orange-500/20 text-black font-bold text-xs rounded-xl shadow-lg transition-all flex items-center gap-2 cursor-pointer"
+            className="px-6 py-2.5 bg-[#DFB15B] hover:bg-[#EED596] disabled:bg-[#DFB15B]/20 text-black font-bold text-xs rounded-xl shadow-lg transition-all flex items-center gap-2 cursor-pointer"
           >
             {isLoading ? (
               <>
@@ -148,9 +148,9 @@ export default function RoadmapView({
 
       {/* Loading state placeholders */}
       {isLoading && (
-        <div className="bg-[#111] border border-orange-500/10 rounded-2xl p-12 text-center space-y-4">
-          <div className="w-12 h-12 bg-orange-500/10 rounded-full flex items-center justify-center mx-auto animate-bounce border border-orange-500/30">
-            <Sparkles className="w-6 h-6 text-orange-500 animate-spin" />
+        <div className="bg-[#141416] border border-[#DFB15B]/10 rounded-2xl p-12 text-center space-y-4">
+          <div className="w-12 h-12 bg-[#DFB15B]/10 rounded-full flex items-center justify-center mx-auto animate-bounce border border-[#DFB15B]/30">
+            <Sparkles className="w-6 h-6 text-[#DFB15B] animate-spin" />
           </div>
           <div>
             <h4 className="text-white font-semibold">Running bottom-up compiler...</h4>
@@ -169,9 +169,9 @@ export default function RoadmapView({
       {/* Results panel */}
       {roadmap && !isLoading && (
         <div className="space-y-8 animate-fade-in">
-          <div className="bg-[#141414] rounded-2xl border border-white/5 p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="bg-[#141416] rounded-2xl border border-white/[0.04] p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-[0_8px_30px_rgba(0,0,0,0.3)]">
             <div className="space-y-1">
-              <span className="text-[10px] text-orange-400 font-mono tracking-widest uppercase block">
+              <span className="text-[10px] text-[#DFB15B] font-mono tracking-widest uppercase block">
                 TAILORED LEAN EXECUTION ROADMAP
               </span>
               <h3 className="text-xl font-bold text-white">
@@ -181,8 +181,8 @@ export default function RoadmapView({
                 &ldquo;{roadmap.philosophyCore}&rdquo;
               </p>
             </div>
-            <div className="bg-orange-500/5 border border-orange-500/20 px-4 py-3 rounded-xl flex flex-col items-center shrink-0">
-              <span className="text-[10px] text-orange-400 font-mono">ESTIMATED LAUNCH</span>
+            <div className="bg-[#DFB15B]/5 border border-[#DFB15B]/20 px-4 py-3 rounded-xl flex flex-col items-center shrink-0">
+              <span className="text-[10px] text-[#DFB15B] font-mono">ESTIMATED LAUNCH</span>
               <span className="text-lg font-black text-white">{targetedLaunchWeeks} Weeks</span>
             </div>
           </div>
@@ -197,11 +197,11 @@ export default function RoadmapView({
               {roadmap.sprints?.map((sprint, idx) => (
                 <div
                   key={idx}
-                  className="bg-[#161616] rounded-2xl border border-white/5 p-6 space-y-4 hover:border-white/10 transition-all"
+                  className="bg-[#141416] rounded-2xl border border-white/[0.04] p-6 space-y-4 hover:border-white/10 transition-all hover:shadow-[0_4px_20px_rgba(0,0,0,0.2)]"
                 >
                   <div className="flex items-start justify-between">
                     <div>
-                      <span className="text-[10px] bg-orange-500/10 border border-orange-500/20 text-orange-400 px-2 py-0.5 rounded font-mono">
+                      <span className="text-[10px] bg-[#DFB15B]/10 border border-[#DFB15B]/20 text-[#DFB15B] px-2 py-0.5 rounded font-mono">
                         {sprint.period || `Week ${idx + 1}`}
                       </span>
                       <h5 className="text-sm font-bold text-white mt-2">
@@ -217,12 +217,12 @@ export default function RoadmapView({
                     {/* Technical Tasks */}
                     <div className="bg-black/40 rounded-xl p-4 border border-white/5">
                       <p className="text-xs font-mono font-bold text-gray-400 border-b border-white/5 pb-1.5 mb-2 flex items-center gap-1.5">
-                        <Cpu className="w-3.5 h-3.5 text-orange-400" /> Technical Tasks
+                        <Cpu className="w-3.5 h-3.5 text-[#DFB15B]" /> Technical Tasks
                       </p>
                       <ul className="space-y-1.5">
                         {sprint.technicalTasks?.map((task, tIdx) => (
                           <li key={tIdx} className="text-xs text-gray-300 flex items-start gap-1.5">
-                            <span className="text-orange-500 text-xs shrink-0 select-none">•</span>
+                            <span className="text-[#DFB15B] text-xs shrink-0 select-none">•</span>
                             <span>{task}</span>
                           </li>
                         ))}
@@ -232,12 +232,12 @@ export default function RoadmapView({
                     {/* Validation Tasks */}
                     <div className="bg-black/40 rounded-xl p-4 border border-white/5">
                       <p className="text-xs font-mono font-bold text-gray-400 border-b border-white/5 pb-1.5 mb-2 flex items-center gap-1.5">
-                        <Users className="w-3.5 h-3.5 text-blue-400" /> Validation Focus
+                        <Users className="w-3.5 h-3.5 text-sky-400" /> Validation Focus
                       </p>
                       <ul className="space-y-1.5">
                         {sprint.validationTasks?.map((valTask, vIdx) => (
                           <li key={vIdx} className="text-xs text-gray-300 flex items-start gap-1.5">
-                            <span className="text-blue-400 text-xs shrink-0 select-none">•</span>
+                            <span className="text-sky-400 text-xs shrink-0 select-none">•</span>
                             <span>{valTask}</span>
                           </li>
                         ))}
@@ -247,7 +247,7 @@ export default function RoadmapView({
 
                   {/* Tech Debt Explicit Support */}
                   <div className="p-3 bg-white/[0.02] rounded-xl border border-white/5 flex items-start gap-2">
-                    <span className="text-xs bg-orange-500/10 font-bold font-mono text-orange-400 px-1.5 py-0.5 rounded shrink-0">
+                    <span className="text-xs bg-[#DFB15B]/10 font-bold font-mono text-[#DFB15B] px-1.5 py-0.5 rounded shrink-0">
                       APPROVED SPEED DEBT
                     </span>
                     <p className="text-[11px] text-gray-400 italic">
@@ -264,30 +264,30 @@ export default function RoadmapView({
                 Architecture Blueprint
               </h4>
 
-              <div className="bg-[#121212]/90 backdrop-blur-md rounded-2xl border border-white/5 p-6 space-y-5 sticky top-4 shadow-[0_8px_30px_rgb(0,0,0,0.3)]">
+              <div className="bg-[#121214]/90 backdrop-blur-md rounded-2xl border border-white/[0.04] p-6 space-y-5 sticky top-4 shadow-[0_12px_40px_rgba(0,0,0,0.4)]">
                 <div>
-                  <p className="text-[11px] font-medium text-orange-400 uppercase tracking-widest mb-2 flex items-center gap-2">
+                  <p className="text-[11px] font-semibold text-[#DFB15B] uppercase tracking-widest mb-2 flex items-center gap-2">
                     <Database className="w-3.5 h-3.5" /> Database Route
                   </p>
-                  <p className="text-xs text-gray-300 bg-white/[0.02] p-3.5 rounded-xl border border-white/[0.04] leading-relaxed font-sans">
+                  <p className="text-xs text-gray-300 bg-white/[0.01] p-3.5 rounded-xl border border-white/[0.03] leading-relaxed font-sans">
                     {roadmap.infrastructureBlueprint?.database || "Simple Postgres RDS"}
                   </p>
                 </div>
 
                 <div>
-                  <p className="text-[11px] font-medium text-blue-400 uppercase tracking-widest mb-2 flex items-center gap-2">
+                  <p className="text-[11px] font-semibold text-sky-400 uppercase tracking-widest mb-2 flex items-center gap-2">
                     <Server className="w-3.5 h-3.5" /> Hosting Pipeline
                   </p>
-                  <p className="text-xs text-gray-300 bg-white/[0.02] p-3.5 rounded-xl border border-white/[0.04] leading-relaxed font-sans">
+                  <p className="text-xs text-gray-300 bg-white/[0.01] p-3.5 rounded-xl border border-white/[0.03] leading-relaxed font-sans">
                     {roadmap.infrastructureBlueprint?.hosting || "Managed Containers (Render, Railway, or fly.io)"}
                   </p>
                 </div>
 
                 <div>
-                  <p className="text-[11px] font-medium text-emerald-400 uppercase tracking-widest mb-2 flex items-center gap-2">
+                  <p className="text-[11px] font-semibold text-emerald-400 uppercase tracking-widest mb-2 flex items-center gap-2">
                     <TrendingUp className="w-3.5 h-3.5" /> Monitoring (Lean)
                   </p>
-                  <p className="text-xs text-gray-300 bg-white/[0.02] p-3.5 rounded-xl border border-white/[0.04] leading-relaxed font-sans">
+                  <p className="text-xs text-gray-300 bg-white/[0.01] p-3.5 rounded-xl border border-white/[0.03] leading-relaxed font-sans">
                     {roadmap.infrastructureBlueprint?.monitoring || "Simple console tracing."}
                   </p>
                 </div>

@@ -38,9 +38,9 @@ export default function IdeationView({
   return (
     <div className="space-y-8 max-w-5xl mx-auto">
       {/* Input Config */}
-      <div className="bg-[#141414] rounded-2xl border border-white/5 p-6 shadow-xl space-y-4">
+      <div className="bg-[#141416] rounded-2xl border border-white/[0.04] p-6 shadow-[0_8px_30px_rgba(0,0,0,0.3)] space-y-4">
         <div className="flex items-center gap-2 pb-2 border-b border-white/5">
-          <Compass className="w-5 h-5 text-orange-500" />
+          <Compass className="w-5 h-5 text-[#DFB15B]" />
           <h3 className="text-sm font-semibold text-white uppercase tracking-wider">
             Idea Validation, Market Sizing & Competitor Analytics
           </h3>
@@ -53,7 +53,7 @@ export default function IdeationView({
             </label>
             <input
               type="text"
-              className="w-full bg-[#1F1F1F] border border-white/10 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:ring-1 focus:ring-orange-500 font-mono"
+              className="w-full bg-[#1F1F1F] border border-white/10 focus:border-[#DFB15B]/30 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:ring-1 focus:ring-[#DFB15B]/10 font-mono"
               value={targetAudience}
               onChange={(e) => setTargetAudience(e.target.value)}
               placeholder="e.g. Solo SaaS founders, Node dev teams"
@@ -66,7 +66,7 @@ export default function IdeationView({
             </label>
             <input
               type="text"
-              className="w-full bg-[#1F1F1F] border border-white/10 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:ring-1 focus:ring-orange-500 font-mono"
+              className="w-full bg-[#1F1F1F] border border-white/10 focus:border-[#DFB15B]/30 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:ring-1 focus:ring-[#DFB15B]/10 font-mono"
               value={techStack}
               onChange={(e) => setTechStack(e.target.value)}
               placeholder="e.g. Next.js, Postgres (RDS)"
@@ -80,7 +80,7 @@ export default function IdeationView({
           </label>
           <textarea
             rows={3}
-            className="w-full bg-[#1F1F1F] border border-white/10 rounded-lg p-3 text-xs text-white focus:outline-none focus:ring-1 focus:ring-orange-500"
+            className="w-full bg-[#1F1F1F] border border-white/10 focus:border-[#DFB15B]/30 rounded-lg p-3 text-xs text-white focus:outline-none focus:ring-1 focus:ring-[#DFB15B]/10"
             value={ideaDescription}
             onChange={(e) => setIdeaDescription(e.target.value)}
             placeholder="Describe the core problem you solve and why your approach works."
@@ -91,7 +91,7 @@ export default function IdeationView({
           <button
             onClick={analyzeIdea}
             disabled={isLoading}
-            className="px-6 py-2.5 bg-orange-500 hover:bg-orange-600 disabled:bg-orange-500/20 text-black font-bold text-xs rounded-xl shadow-lg transition-all flex items-center gap-2 cursor-pointer"
+            className="px-6 py-2.5 bg-[#DFB15B] hover:bg-[#EED596] disabled:bg-[#DFB15B]/20 text-black font-bold text-xs rounded-xl shadow-lg transition-all flex items-center gap-2 cursor-pointer"
           >
             {isLoading ? (
               <>
@@ -110,9 +110,9 @@ export default function IdeationView({
 
       {/* Loading */}
       {isLoading && (
-        <div className="bg-[#111] border border-orange-500/10 rounded-2xl p-12 text-center space-y-4">
-          <div className="w-12 h-12 bg-orange-500/10 rounded-full flex items-center justify-center mx-auto border border-orange-500/20">
-            <RefreshCw className="w-5 h-5 text-orange-500 animate-spin" />
+        <div className="bg-[#141416] border border-[#DFB15B]/10 rounded-2xl p-12 text-center space-y-4">
+          <div className="w-12 h-12 bg-[#DFB15B]/10 rounded-full flex items-center justify-center mx-auto border border-[#DFB15B]/20 animate-bounce">
+            <RefreshCw className="w-5 h-5 text-[#DFB15B] animate-spin" />
           </div>
           <div>
             <h4 className="text-white font-medium text-sm">Evaluating Pitch and Market Feasibility</h4>
@@ -134,16 +134,16 @@ export default function IdeationView({
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
             
             {/* Rating side-card */}
-            <div className="md:col-span-4 bg-[#161616] rounded-2xl border border-white/5 p-6 flex flex-col justify-between space-y-6">
+            <div className="md:col-span-4 bg-[#141416] rounded-2xl border border-white/[0.04] p-6 flex flex-col justify-between space-y-6 shadow-[0_4px_20px_rgba(0,0,0,0.15)]">
               <div>
                 <span className="text-[10px] text-gray-500 font-mono uppercase tracking-widest block mb-1">
                   YC INTENT ACCURACY RATING
                 </span>
                 <div className="flex items-baseline gap-4 mt-2">
-                  <span className="text-6xl font-black text-orange-500 select-none">
+                  <span className="text-6xl font-black text-[#DFB15B] select-none">
                     {ideaResult.rating || "B"}
                   </span>
-                  <div className="bg-orange-500/10 text-orange-400 border border-orange-500/20 text-[10px] font-mono rounded px-2 py-0.5 uppercase tracking-wide">
+                  <div className="bg-[#DFB15B]/10 text-[#DFB15B] border border-[#DFB15B]/20 text-[10px] font-mono rounded px-2 py-0.5 uppercase tracking-wide">
                     Mentor Grade
                   </div>
                 </div>
@@ -165,10 +165,10 @@ export default function IdeationView({
             </div>
 
             {/* Sizing Details */}
-            <div className="md:col-span-8 bg-[#161616] rounded-2xl border border-white/5 p-6 space-y-6">
+            <div className="md:col-span-8 bg-[#141416] rounded-2xl border border-white/[0.04] p-6 space-y-6 shadow-[0_4px_20px_rgba(0,0,0,0.15)]">
               <div>
                 <h3 className="text-sm font-semibold text-white tracking-wide uppercase flex items-center gap-2 border-b border-white/5 pb-3">
-                  <TrendingUp className="w-4 h-4 text-orange-500" />
+                  <TrendingUp className="w-4 h-4 text-[#DFB15B]" />
                   Bottom-up Sizing & Price Economics
                 </h3>
                 <p className="text-xs text-gray-500 mt-2">
@@ -189,12 +189,12 @@ export default function IdeationView({
 
                 <div className="bg-black/40 rounded-xl p-4 border border-white/5 space-y-1">
                   <span className="text-[10px] text-gray-500 font-mono tracking-wider block">SOM (Immediate Target SOM)</span>
-                  <p className="text-xs text-orange-400 leading-snug font-medium">{ideaResult.marketSizing?.som}</p>
+                  <p className="text-xs text-[#DFB15B] leading-snug font-semibold">{ideaResult.marketSizing?.som}</p>
                 </div>
               </div>
 
-              <div className="p-3.5 bg-white/[0.02] rounded-xl border border-white/5 text-xs text-gray-300">
-                <span className="font-mono font-bold text-orange-400 block mb-1">Bottom-Up Valuation Theory:</span>
+              <div className="p-3.5 bg-white/[0.01] rounded-xl border border-white/5 text-xs text-gray-300">
+                <span className="font-mono font-bold text-[#DFB15B] block mb-1">Bottom-Up Valuation Theory:</span>
                 <p className="leading-relaxed font-mono text-[11px] text-gray-400">
                   {ideaResult.marketSizing?.methodology}
                 </p>
@@ -204,12 +204,12 @@ export default function IdeationView({
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Competitors List */}
-            <div className="bg-[#161616] rounded-2xl border border-white/5 p-6 space-y-4">
+            <div className="bg-[#141416] rounded-2xl border border-white/[0.04] p-6 space-y-4 shadow-[0_4px_20px_rgba(0,0,0,0.15)]">
               <div className="flex items-center justify-between border-b border-white/5 pb-3">
                 <h4 className="text-xs font-mono text-gray-400 uppercase tracking-widest">
                   Competitors & Your Engineer Edge
                 </h4>
-                <span className="text-[11px] text-orange-400 bg-orange-500/10 px-2 py-0.5 rounded font-mono">Real Vulnerabilities</span>
+                <span className="text-[11px] text-[#DFB15B] bg-[#DFB15B]/10 px-2 py-0.5 rounded font-mono">Real Vulnerabilities</span>
               </div>
 
               <div className="space-y-4">
@@ -217,7 +217,7 @@ export default function IdeationView({
                   <div key={cIdx} className="bg-black/40 rounded-xl p-4 border border-white/5 space-y-2">
                     <div className="flex justify-between items-center">
                       <span className="text-xs font-bold text-white">{comp.name}</span>
-                      <span className="text-[10px] text-orange-400 font-mono bg-orange-500/10 border border-orange-500/20 px-2 py-0.5 rounded">
+                      <span className="text-[10px] text-[#DFB15B] font-mono bg-[#DFB15B]/10 border border-[#DFB15B]/20 px-2 py-0.5 rounded">
                         Advantage
                       </span>
                     </div>
@@ -228,8 +228,8 @@ export default function IdeationView({
                     <p className="text-[11px] text-gray-400">
                       <strong className="text-red-400">Their Vulnerability:</strong> {comp.weakness}
                     </p>
-                    <p className="text-xs text-orange-300 bg-orange-500/5 p-2 rounded border border-orange-500/10 font-mono">
-                      <strong className="text-orange-400 block text-[10px] tracking-wider font-bold">YOUR ATTACK PATH:</strong>
+                    <p className="text-xs text-[#DFB15B]/90 bg-[#DFB15B]/5 p-2 rounded border border-[#DFB15B]/10 font-mono">
+                      <strong className="text-[#DFB15B] block text-[10px] tracking-wider font-bold">YOUR ATTACK PATH:</strong>
                       {comp.ourEdge}
                     </p>
                   </div>
@@ -238,7 +238,7 @@ export default function IdeationView({
             </div>
 
             {/* Validation tasks list */}
-            <div className="bg-[#161616] rounded-2xl border border-white/5 p-6 space-y-4">
+            <div className="bg-[#141416] rounded-2xl border border-white/[0.04] p-6 space-y-4 shadow-[0_4px_20px_rgba(0,0,0,0.15)]">
               <div className="border-b border-white/5 pb-3">
                 <h4 className="text-xs font-mono text-gray-400 uppercase tracking-widest">
                   Low-Fidelity Validation Playbook
@@ -248,13 +248,13 @@ export default function IdeationView({
               <div className="space-y-3">
                 {ideaResult.validationPlan?.map((val, vIdx) => (
                   <div key={vIdx} className="p-3 bg-black/40 border border-white/5 rounded-xl flex items-start gap-3">
-                    <div className="w-5 h-5 rounded-full bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-xs font-mono font-bold text-orange-400 shrink-0 mt-0.5">
+                    <div className="w-5 h-5 rounded-full bg-[#DFB15B]/10 border border-[#DFB15B]/20 flex items-center justify-center text-xs font-mono font-bold text-[#DFB15B] shrink-0 mt-0.5">
                       {vIdx + 1}
                     </div>
                     <div className="space-y-1">
                       <p className="text-xs text-white font-medium">{val.step}</p>
                       <div className="flex gap-2 flex-wrap text-[10px] pt-1">
-                        <span className="bg-orange-500/5 px-2 py-0.5 rounded text-orange-400 font-mono border border-orange-500/10">
+                        <span className="bg-[#DFB15B]/5 px-2 py-0.5 rounded text-[#DFB15B] font-mono border border-[#DFB15B]/10">
                           Metric: {val.metric}
                         </span>
                         <span className="bg-white/5 px-2 py-0.5 rounded text-gray-400 font-mono">

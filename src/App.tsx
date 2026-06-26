@@ -22,6 +22,7 @@ import MentorChat from "./components/MentorChat";
 export default function App() {
   // Navigation
   const [activeTab, setActiveTab] = useState<"roadmap" | "ideation" | "pitch" | "chat">("roadmap");
+  const [isSetupExpanded, setIsSetupExpanded] = useState(true);
 
   // Project Info
   const [projectTitle, setProjectTitle] = useState("ScaleStream SDK");
@@ -51,7 +52,7 @@ export default function App() {
     }
   ];
 
-  const [selectedTranscriptId, setSelectedTranscriptId] = useState("seibel");
+  const [selectedTranscriptId, setSelectedTranscriptId] = useState("tan");
   const [customTranscript, setCustomTranscript] = useState("");
   const [targetedLaunchWeeks, setTargetedLaunchWeeks] = useState(3);
 
@@ -110,11 +111,14 @@ export default function App() {
           targetedLaunchWeeks,
         }),
       });
-      if (!res.ok) throw new Error("Faulty response from API endpoint");
+      if (!res.ok) {
+        const errorData = await res.json().catch(() => ({}));
+        throw new Error(errorData.error || "Faulty response from API endpoint");
+      }
       const data = await res.json();
       setRoadmap(data);
     } catch (e: any) {
-      setRoadmapError(e.message || "Failed in prompt integration. Check GEMINI_API_KEY.");
+      setRoadmapError(e.message || "Failed in prompt integration.");
     } finally {
       setIsRoadmapLoading(false);
     }
@@ -134,7 +138,10 @@ export default function App() {
           techStack,
         }),
       });
-      if (!res.ok) throw new Error("Faulty response from API idea analyzer");
+      if (!res.ok) {
+        const errorData = await res.json().catch(() => ({}));
+        throw new Error(errorData.error || "Faulty response from API idea analyzer");
+      }
       const data = await res.json();
       setIdeaResult(data);
     } catch (e: any) {
@@ -157,7 +164,10 @@ export default function App() {
           businessModel,
         }),
       });
-      if (!res.ok) throw new Error("Faulty response from pitch analyzer");
+      if (!res.ok) {
+        const errorData = await res.json().catch(() => ({}));
+        throw new Error(errorData.error || "Faulty response from pitch analyzer");
+      }
       const data = await res.json();
       setDeckResult(data);
     } catch (e: any) {
@@ -194,7 +204,10 @@ export default function App() {
         }),
       });
 
-      if (!res.ok) throw new Error("Lounge response failed");
+      if (!res.ok) {
+        const errorData = await res.json().catch(() => ({}));
+        throw new Error(errorData.error || "Lounge response failed");
+      }
       const data = await res.json();
 
       const assistantMsg: ChatMessage = {
@@ -251,58 +264,17 @@ Drop me your burning technical trade-off question! (e.g. "Should I store this ra
   };
 
   return (
-    <div className="w-full h-screen bg-[#0A0A0A] text-gray-200 font-sans flex overflow-hidden">
+    <div className="w-full h-screen bg-[#0D0D0F] text-gray-200 font-sans flex overflow-hidden">
       {/* Left Sidebar Navigation */}
-      <aside className="w-80 bg-[#111111] border-r border-white/5 flex flex-col shrink-0 overflow-y-auto">
+      <aside className="w-76 bg-[#121214] border-r border-white/[0.04] flex flex-col shrink-0 overflow-y-auto">
         <div className="p-6 shrink-0">
           <div className="flex items-center gap-3 mb-8">
-            <div className="w-9 h-9 bg-orange-500 rounded flex items-center justify-center font-black text-[#0A0A0A] text-xl transform rotate-3 shadow-[0_0_15px_rgba(249,115,22,0.3)]">
+            <div className="w-9 h-9 bg-gradient-to-tr from-[#DFB15B] to-[#F1D28C] rounded-lg flex items-center justify-center font-black text-[#0A0A0C] text-xl transform rotate-3 shadow-[0_0_15px_rgba(223,177,91,0.25)]">
               Y
             </div>
             <div>
-              <h1 className="text-sm font-black tracking-tight text-white leading-none uppercase">Y-Architect</h1>
-              <span className="text-[9px] text-orange-500/80 font-mono tracking-widest uppercase">Tech Founder Edition</span>
-            </div>
-          </div>
-
-          {/* Setup Project Meta */}
-          <div className="mb-6 p-4 rounded-xl bg-white/[0.02] border border-white/5 space-y-3.5">
-            <div className="flex items-center justify-between">
-              <span className="text-[10px] font-mono tracking-wider text-gray-500 uppercase">Interactive Setup</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse"></span>
-            </div>
-
-            <div>
-              <label className="block text-[9px] text-gray-400 font-mono mb-1 uppercase tracking-wider">PROJECT NAME</label>
-              <input
-                id="proj-title-input"
-                type="text"
-                value={projectTitle}
-                onChange={(e) => setProjectTitle(e.target.value)}
-                className="w-full bg-black/40 border border-white/10 rounded-lg py-1.5 px-3 text-xs text-white focus:outline-none focus:ring-1 focus:ring-orange-500 font-bold"
-              />
-            </div>
-
-            <div>
-              <label className="block text-[9px] text-gray-400 font-mono mb-1 uppercase tracking-wider">SECTOR / INDUSTRY</label>
-              <input
-                id="sector-input"
-                type="text"
-                value={sector}
-                onChange={(e) => setSector(e.target.value)}
-                className="w-full bg-black/40 border border-white/10 rounded-lg py-1.5 px-3 text-xs text-orange-400 focus:outline-none focus:ring-1 focus:ring-orange-500 font-mono"
-              />
-            </div>
-
-            <div>
-              <label className="block text-[9px] text-gray-400 font-mono mb-1 uppercase tracking-wider">STARTUP IDEA SUMMARY</label>
-              <textarea
-                id="idea-desc-input"
-                rows={3}
-                value={ideaDescription}
-                onChange={(e) => setIdeaDescription(e.target.value)}
-                className="w-full bg-black/40 border border-white/10 rounded-lg py-1.5 px-3 text-[11px] text-gray-300 focus:outline-none focus:ring-1 focus:ring-orange-500 font-sans"
-              />
+              <h1 className="text-sm font-black tracking-widest text-white leading-none uppercase font-mono">Y-Architect</h1>
+              <span className="text-[9px] text-[#DFB15B]/90 font-mono tracking-widest uppercase">Tech Founder Edition</span>
             </div>
           </div>
 
@@ -310,43 +282,43 @@ Drop me your burning technical trade-off question! (e.g. "Should I store this ra
           <nav className="space-y-1.5">
             <button
               onClick={() => setActiveTab("roadmap")}
-              className={`w-full flex items-center justify-between px-4 py-3 rounded-xl border text-left transition-all cursor-pointer ${
+              className={`w-full flex items-center justify-between px-4 py-3 rounded-xl border text-left transition-all duration-300 cursor-pointer ${
                 activeTab === "roadmap"
-                  ? "bg-white/5 border-orange-500/30 text-white shadow-inner"
+                  ? "bg-white/[0.03] border-[#DFB15B]/30 text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)]"
                   : "bg-transparent border-transparent text-gray-400 hover:text-white hover:bg-white/[0.01]"
               }`}
             >
               <div className="flex items-center gap-3">
-                <Rocket className="w-4 h-4 text-orange-500" />
-                <span className="text-xs font-semibold uppercase tracking-wider">Founder Roadmap</span>
+                <Rocket className={`w-4 h-4 transition-colors ${activeTab === "roadmap" ? "text-[#DFB15B]" : "text-gray-500"}`} />
+                <span className="text-xs font-semibold uppercase tracking-wider font-sans">Founder Roadmap</span>
               </div>
             </button>
 
             <button
               onClick={() => setActiveTab("ideation")}
-              className={`w-full flex items-center justify-between px-4 py-3 rounded-xl border text-left transition-all cursor-pointer ${
+              className={`w-full flex items-center justify-between px-4 py-3 rounded-xl border text-left transition-all duration-300 cursor-pointer ${
                 activeTab === "ideation"
-                  ? "bg-white/5 border-orange-500/30 text-white shadow-inner"
+                  ? "bg-white/[0.03] border-[#DFB15B]/30 text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)]"
                   : "bg-transparent border-transparent text-gray-400 hover:text-white hover:bg-white/[0.01]"
               }`}
             >
               <div className="flex items-center gap-3">
-                <Compass className="w-4 h-4 text-orange-500" />
-                <span className="text-xs font-semibold uppercase tracking-wider">Idea Validation & TAM</span>
+                <Compass className={`w-4 h-4 transition-colors ${activeTab === "ideation" ? "text-[#DFB15B]" : "text-gray-500"}`} />
+                <span className="text-xs font-semibold uppercase tracking-wider font-sans">Idea Validation & TAM</span>
               </div>
             </button>
 
             <button
               onClick={() => setActiveTab("pitch")}
-              className={`w-full flex items-center justify-between px-4 py-3 rounded-xl border text-left transition-all cursor-pointer ${
+              className={`w-full flex items-center justify-between px-4 py-3 rounded-xl border text-left transition-all duration-300 cursor-pointer ${
                 activeTab === "pitch"
-                  ? "bg-white/5 border-orange-500/30 text-white shadow-inner"
+                  ? "bg-white/[0.03] border-[#DFB15B]/30 text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)]"
                   : "bg-transparent border-transparent text-gray-400 hover:text-white hover:bg-white/[0.01]"
               }`}
             >
               <div className="flex items-center gap-3">
-                <Layers className="w-4 h-4 text-orange-500" />
-                <span className="text-xs font-semibold uppercase tracking-wider">Pitch & Canvas</span>
+                <Layers className={`w-4 h-4 transition-colors ${activeTab === "pitch" ? "text-[#DFB15B]" : "text-gray-500"}`} />
+                <span className="text-xs font-semibold uppercase tracking-wider font-sans">Pitch & Canvas</span>
               </div>
             </button>
 
@@ -355,17 +327,17 @@ Drop me your burning technical trade-off question! (e.g. "Should I store this ra
                 setActiveTab("chat");
                 initChatLounge();
               }}
-              className={`w-full flex items-center justify-between px-4 py-3 rounded-xl border text-left transition-all cursor-pointer ${
+              className={`w-full flex items-center justify-between px-4 py-3 rounded-xl border text-left transition-all duration-300 cursor-pointer ${
                 activeTab === "chat"
-                  ? "bg-white/5 border-orange-500/30 text-white shadow-inner"
+                  ? "bg-white/[0.03] border-[#DFB15B]/30 text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)]"
                   : "bg-transparent border-transparent text-gray-400 hover:text-white hover:bg-white/[0.01]"
               }`}
             >
               <div className="flex items-center gap-3">
-                <MessageSquare className="w-4 h-4 text-orange-500" />
-                <span className="text-xs font-semibold uppercase tracking-wider">YC Mentor Lounge</span>
+                <MessageSquare className={`w-4 h-4 transition-colors ${activeTab === "chat" ? "text-[#DFB15B]" : "text-gray-500"}`} />
+                <span className="text-xs font-semibold uppercase tracking-wider font-sans">YC Mentor Lounge</span>
               </div>
-              <span className="text-[10px] bg-orange-500/10 text-orange-400 font-mono px-2 py-0.5 rounded border border-orange-500/20">
+              <span className="text-[10px] bg-[#DFB15B]/10 text-[#DFB15B] font-mono px-2 py-0.5 rounded border border-[#DFB15B]/20">
                 AI Match
               </span>
             </button>
@@ -373,12 +345,12 @@ Drop me your burning technical trade-off question! (e.g. "Should I store this ra
         </div>
 
         {/* Dynamic Warning Indicator on DB/Debt status limits */}
-        <div className="mt-auto p-6 border-t border-white/5 shrink-0">
-          <div className="p-4 rounded-xl bg-orange-500/5 border border-orange-500/10">
-            <p className="text-[10px] text-orange-400 font-mono font-bold uppercase tracking-widest mb-1 flex items-center gap-1.5">
-              <Zap className="w-3.5 h-3.5 text-orange-500" /> Architecture Directive
+        <div className="mt-auto p-6 border-t border-white/[0.04] shrink-0">
+          <div className="p-4 rounded-xl bg-[#DFB15B]/5 border border-[#DFB15B]/10">
+            <p className="text-[10px] text-[#DFB15B] font-mono font-semibold uppercase tracking-widest mb-1.5 flex items-center gap-1.5">
+              <Zap className="w-3.5 h-3.5 text-[#DFB15B]" /> Architecture Directive
             </p>
-            <p className="text-xs text-gray-400 leading-normal">
+            <p className="text-xs text-gray-400 leading-normal font-sans">
               Talk to 10 customers directly before scaling Postgres replication sets. Speed is feature 1.
             </p>
           </div>
@@ -386,16 +358,16 @@ Drop me your burning technical trade-off question! (e.g. "Should I store this ra
       </aside>
 
       {/* Main Content Area */}
-      <main className="flex-1 flex flex-col min-w-0 bg-[#0A0A0A] overflow-hidden">
+      <main className="flex-1 flex flex-col min-w-0 bg-[#0D0D0F] overflow-hidden">
         {/* Top Header */}
-        <header className="h-20 border-b border-white/5 px-8 flex items-center justify-between shrink-0">
+        <header className="h-20 border-b border-white/[0.04] px-8 bg-[#121214]/50 backdrop-blur-md flex items-center justify-between shrink-0">
           <div>
             <span className="text-[9px] text-gray-500 font-mono uppercase tracking-widest block mb-0.5">
-              GROWTH SPACE & INTERATION PORTAL
+              GROWTH SPACE & INTERACTION PORTAL
             </span>
             <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-orange-500 shadow-[0_0_8px_#f97316]"></span>
-              <h2 className="text-sm font-bold text-white relative">
+              <span className="w-2 h-2 rounded-full bg-[#DFB15B] shadow-[0_0_8px_#DFB15B]"></span>
+              <h2 className="text-sm font-bold text-white relative font-sans">
                 {projectTitle}
               </h2>
               <span className="text-[10px] font-mono text-gray-400 bg-white/5 px-2 py-0.5 rounded border border-white/10 select-none">
@@ -411,12 +383,79 @@ Drop me your burning technical trade-off question! (e.g. "Should I store this ra
                 if (activeTab === "ideation") analyzeIdea();
                 if (activeTab === "pitch") analyzeDeckAndModel();
               }}
-              className="px-3.5 py-1.5 bg-[#1F1F1F] hover:bg-[#2A2A2A] text-xs text-gray-300 hover:text-white rounded-lg border border-white/10 transition-all flex items-center gap-1.5 font-medium cursor-pointer"
+              className="px-4 py-2 bg-white/5 hover:bg-white/10 text-xs text-gray-300 hover:text-white rounded-lg border border-white/10 transition-all flex items-center gap-2 font-medium cursor-pointer"
             >
               <RefreshCw className="w-3.5 h-3.5" /> Re-sync Advisor
             </button>
           </div>
         </header>
+
+        {/* Collapsible Spacious Project Setup Cockpit */}
+        <div className="px-8 pt-6 shrink-0">
+          <div className={`bg-[#141416] rounded-2xl border ${isSetupExpanded ? 'border-[#DFB15B]/15 shadow-[0_12px_40px_rgba(0,0,0,0.4)]' : 'border-white/5'} p-5 transition-all duration-300`}>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2.5">
+                <div className="w-1.5 h-1.5 rounded-full bg-[#DFB15B] shadow-[0_0_8px_#DFB15B]"></div>
+                <h3 className="text-xs font-semibold tracking-widest text-gray-300 uppercase font-mono">
+                  Interactive Setup & Core Context
+                </h3>
+                {!isSetupExpanded && (
+                  <span className="text-xs text-gray-500 font-sans hidden md:inline-block truncate max-w-lg border-l border-white/10 pl-3 ml-1">
+                    {projectTitle} • {sector} • <span className="italic">"{ideaDescription}"</span>
+                  </span>
+                )}
+              </div>
+              <button
+                onClick={() => setIsSetupExpanded(!isSetupExpanded)}
+                className="px-3 py-1 bg-white/5 hover:bg-white/10 border border-white/5 hover:border-[#DFB15B]/30 text-[10px] text-gray-300 hover:text-white rounded-lg transition-all font-mono cursor-pointer"
+              >
+                {isSetupExpanded ? "▲ Hide Workspace Setup" : "▼ Expand Workspace Setup"}
+              </button>
+            </div>
+
+            {isSetupExpanded && (
+              <div className="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-6 animate-fade-in">
+                <div className="lg:col-span-4 space-y-4">
+                  <div>
+                    <label className="block text-[10px] text-gray-400 font-mono mb-1.5 uppercase tracking-wider">PROJECT NAME</label>
+                    <input
+                      id="proj-title-input"
+                      type="text"
+                      value={projectTitle}
+                      onChange={(e) => setProjectTitle(e.target.value)}
+                      className="w-full bg-black/30 border border-white/10 focus:border-[#DFB15B]/40 rounded-xl py-2.5 px-3 text-xs text-white focus:outline-none focus:ring-1 focus:ring-[#DFB15B]/10 font-bold transition-all"
+                      placeholder="e.g. ScaleStream SDK"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[10px] text-gray-400 font-mono mb-1.5 uppercase tracking-wider">SECTOR / INDUSTRY</label>
+                    <input
+                      id="sector-input"
+                      type="text"
+                      value={sector}
+                      onChange={(e) => setSector(e.target.value)}
+                      className="w-full bg-black/30 border border-white/10 focus:border-[#DFB15B]/40 rounded-xl py-2.5 px-3 text-xs text-[#DFB15B] focus:outline-none focus:ring-1 focus:ring-[#DFB15B]/10 font-mono transition-all"
+                      placeholder="e.g. Developer Tools"
+                    />
+                  </div>
+                </div>
+                <div className="lg:col-span-8">
+                  <div>
+                    <label className="block text-[10px] text-gray-400 font-mono mb-1.5 uppercase tracking-wider">STARTUP IDEA SUMMARY (Foundational context for the AI Advisor)</label>
+                    <textarea
+                      id="idea-desc-input"
+                      rows={4}
+                      value={ideaDescription}
+                      onChange={(e) => setIdeaDescription(e.target.value)}
+                      className="w-full bg-black/30 border border-white/10 focus:border-[#DFB15B]/40 rounded-xl p-3 text-xs text-gray-200 focus:outline-none focus:ring-1 focus:ring-[#DFB15B]/10 font-sans leading-relaxed transition-all"
+                      placeholder="Describe the core problem you solve and why your approach works."
+                    />
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
 
         {/* Dynamic Inner Stage */}
         <div className="flex-1 overflow-y-auto p-8">
