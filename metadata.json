@@ -1,0 +1,6 @@
+{
+  "name": "YC Startup Mentor",
+  "description": "An interactive advisor based on YC principles, designed for technical founders iterating on pitch decks, business models, and lean MVP development.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
